@@ -30,7 +30,7 @@
    ./gradlew :lesson01-hello:test        # 해당 레슨 테스트만
    ./gradlew :lesson01-hello:bootRun     # 서버 직접 띄워 보기 (http://localhost:8080)
    ```
-4. 막히면 먼저 README 의 힌트를 보고, 그래도 안 되면 `solutions/lessonNN-.../` 의 정답을 참고한다.
+4. 막히면 먼저 README 의 힌트를 보고, 그래도 안 되면 `solutions/lessonNN-.../` 의 정답을 참고한다. 도전 문제 답은 같은 폴더의 `CHALLENGE.md` 에 있다.
 5. **Git 연습**: EXERCISE.md 끝의 "Git 연습" 을 수행하고 GitHub 에 올린다. ([GIT_GUIDE.md](GIT_GUIDE.md))
 
 > 테스트에는 `@Test` 메서드 이름에 한글을 썼습니다. 실패 메시지를 읽는 연습도 공부의 일부예요.
@@ -46,6 +46,10 @@ web-study/
 │    ├─ EXERCISE.md    # 문제 + Git 연습
 │    └─ src/main, src/test   # TODO 가 들어있는 뼈대 + 테스트
 └─ solutions/         # 정답 (컴파일 대상 아님, 막힐 때만 보기)
+     └─ lessonNN-xxx/
+          ├─ src/main        # 기본 문제의 정답
+          ├─ CHALLENGE.md    # 도전 문제 답 + 설명
+          └─ challenge/      # 도전 문제 코드 (테스트 포함, 통과 확인됨)
 ```
 
 ## 자주 쓰는 명령
