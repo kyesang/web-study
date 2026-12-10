@@ -25,4 +25,5 @@ Spring Boot 10강 **학습용** 저장소입니다. 각 레슨의 `src/main` 은
 - 새 레슨을 추가하려면 `settings.gradle` 의 `include` 에 등록해야 합니다.
 - 레슨은 서로 독립된 Gradle 모듈입니다 (`lessonNN-xxx/{README.md, EXERCISE.md, src/main, src/test}`). 패키지는 `com.study.lessonNN`.
 - `solutions/lessonNN-xxx/` 는 정답 코드입니다. **`settings.gradle` 에 포함되지 않아 컴파일/테스트 대상이 아니며**, 정답과 뼈대 사이에서 `src/main` 만 대응됩니다. 레슨의 뼈대나 테스트를 바꾸면 정답도 함께 맞춰야 합니다.
+- `solutions/lessonNN-xxx/CHALLENGE.md` 는 EXERCISE.md 의 도전 문제 답이고, 코드가 필요한 도전은 `solutions/lessonNN-xxx/challenge/{src,build.gradle}` 에 정답 위에 덮어쓰는 **교체 파일**로 들어 있습니다. 검증은 `src/main` 정답 → `challenge/` 순으로 모듈에 덮어쓴 뒤 `./gradlew test` 로 합니다 (전부 통과해야 함).
 - 레슨 README.md 는 설명, EXERCISE.md 는 문제와 Git 연습입니다. Git 사용법은 `GIT_GUIDE.md` 에 있습니다.
