@@ -1,0 +1,12 @@
+rootProject.name = 'web-study'
+
+include 'lesson01-hello'
+include 'lesson02-di'
+include 'lesson03-mapping'
+include 'lesson04-config'
+include 'lesson05-validation'
+include 'lesson06-rest-crud'
+include 'lesson07-jpa-basic'
+include 'lesson08-jpa-query'
+include 'lesson09-layered'
+include 'lesson10-mini-project'
