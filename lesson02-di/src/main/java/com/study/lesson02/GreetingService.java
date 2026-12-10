@@ -1,6 +1,9 @@
 package com.study.lesson02;
 
+import java.util.ArrayList;
 import java.util.List;
+
+import org.springframework.stereotype.Service;
 
 /**
  * TODO 1. 스프링 빈으로 등록하세요. (@Service)
@@ -9,13 +12,22 @@ import java.util.List;
  *
  * 힌트: 같은 타입의 빈이 여러 개면 List<타입> 으로 한꺼번에 주입받을 수 있습니다.
  */
+@Service
 public class GreetingService {
-
+	private final List<Greeter> greeters;
+	
 	public GreetingService(List<Greeter> greeters) {
-		// TODO: greeters 를 필드에 저장
+		this.greeters = greeters;
 	}
 
 	public List<String> greetAll(String name) {
-		throw new UnsupportedOperationException("TODO: 구현하세요");
+		List<String> greets= new ArrayList<>();
+		for (Greeter greeter : greeters){
+			greets.add(greeter.greet(name));
+		}
+		return greets;
+		// greeters.stream()
+		// .map(greeter -> greeter.greet(name))
+		// .toList()
 	}
 }
