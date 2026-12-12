@@ -1,6 +1,6 @@
 # TODO 1. 아래 두 설정을 추가하세요. (yml 은 들여쓰기를 공백으로 합니다. 탭 금지)
-#   study:
-#     name: web-study
-#     max-items: 5
+study:
+  name: web-study
+  max-items: 5
 #
 # (study.greeting 은 일부러 정의하지 않습니다. @Value 의 기본값 문법을 연습하기 위해서입니다.)
