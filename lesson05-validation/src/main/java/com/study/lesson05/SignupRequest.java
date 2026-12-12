@@ -1,5 +1,9 @@
 package com.study.lesson05;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+
 /**
  * 회원가입 요청.
  *
@@ -8,5 +12,8 @@ package com.study.lesson05;
  *   - email : 이메일 형식            (@Email, 그리고 비어 있으면 안 됨)
  *   - age   : 14 이상                (@Min)
  */
-public record SignupRequest(String name, String email, int age) {
+public record SignupRequest(
+    @NotBlank String name, 
+    @NotBlank @Email String email, 
+    @Min(14) int age) {
 }
