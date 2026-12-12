@@ -1,5 +1,7 @@
 package com.study.lesson04;
 
+import org.springframework.boot.context.properties.ConfigurationProperties;
+
 /**
  * application.yml 의 "study.*" 설정을 타입 안전하게 묶어 받는 클래스입니다.
  *
@@ -8,5 +10,7 @@ package com.study.lesson04;
  *
  * 참고: study.max-items (kebab-case) 는 자바의 maxItems (camelCase) 와 자동으로 연결됩니다.
  */
+
+@ConfigurationProperties(prefix = "study")
 public record StudyProperties(String name, int maxItems) {
 }
