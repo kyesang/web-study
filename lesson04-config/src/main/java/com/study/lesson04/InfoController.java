@@ -1,5 +1,7 @@
 package com.study.lesson04;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -8,5 +10,22 @@ import org.springframework.web.bind.annotation.RestController;
  */
 @RestController
 public class InfoController {
+    private final StudyProperties studyProperties;
+    private final String greeting;
 
+    
+    public InfoController(StudyProperties studyProperties, @Value("${study.greeting:안녕하세요}") String greeting){
+        this.studyProperties = studyProperties;
+        this.greeting = greeting;
+    }
+
+    @GetMapping("/info")
+    public StudyProperties info(){
+        return this.studyProperties;
+    }
+    
+    @GetMapping("/greeting")
+    public String greeting(){
+        return greeting;
+    }
 }
