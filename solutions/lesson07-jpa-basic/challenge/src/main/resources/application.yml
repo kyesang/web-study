@@ -1,0 +1,18 @@
+spring:
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    hibernate:
+      ddl-auto: create-drop
+
+  # 도전: H2 콘솔 켜기 -> http://localhost:8080/h2-console
+  h2:
+    console:
+      enabled: true
+  # 접속 URL 을 매번 바뀌지 않게 고정 (JDBC URL: jdbc:h2:mem:studydb, 사용자 sa, 비밀번호 비움)
+  datasource:
+    url: jdbc:h2:mem:studydb
+    username: sa
+    password: ""

@@ -26,7 +26,7 @@ curl "localhost:8080/api/todos?done=true"
 - [ ] 우선순위(`enum Priority { LOW, MEDIUM, HIGH }`) 추가
 - [ ] `@Profile("dev")` 일 때 시작 시 샘플 데이터 3건 입력 (`CommandLineRunner`)
 - [ ] 서비스 단위 테스트를 Mockito 로 작성 (`@ExtendWith(MockitoExtension.class)`)
-- [ ] 운영용 프로파일 `application-prod.properties` 를 만들고 `ddl-auto=validate` + `show-sql=false`
+- [ ] 운영용 프로파일 `application-prod.yml` 를 만들고 `ddl-auto=validate` + `show-sql=false`
 
 ---
 

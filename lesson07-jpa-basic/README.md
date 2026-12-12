@@ -21,9 +21,12 @@ runtimeOnly    'com.h2database:h2'      // 메모리 DB. 별도 설치 없이 �
 ```
 DB 연결 설정이 없어도 Boot 가 임베디드 H2 를 자동 설정합니다. (앱을 끄면 데이터가 사라집니다)
 
-```properties
-spring.jpa.show-sql=true                      # 실행되는 SQL 출력
-spring.jpa.hibernate.ddl-auto=create-drop     # 시작 시 테이블 생성, 종료 시 삭제
+```yaml
+spring:
+  jpa:
+    show-sql: true            # 실행되는 SQL 출력
+    hibernate:
+      ddl-auto: create-drop   # 시작 시 테이블 생성, 종료 시 삭제
 ```
 > 운영 DB 에서는 `ddl-auto` 를 `none`/`validate` 로 두고 마이그레이션 도구(Flyway 등)를 씁니다.
 

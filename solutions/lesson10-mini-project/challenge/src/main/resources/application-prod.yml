@@ -3,10 +3,14 @@
 # 주의: validate 는 "테이블이 이미 있고 엔티티와 일치하는지만 검사" 한다. 테이블을 만들어 주지 않는다.
 #       그래서 임베디드 H2 에서 그대로 실행하면 시작 시 "Schema-validation: missing table" 로 실패한다.
 #       운영에서는 Flyway 같은 마이그레이션 도구로 스키마를 만들고, 접속 정보는 환경변수로 주입한다.
-spring.jpa.hibernate.ddl-auto=validate
-spring.jpa.show-sql=false
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
 
-# 접속 정보는 파일에 적지 말고 환경변수로: DB_URL, DB_USER, DB_PASSWORD
-spring.datasource.url=${DB_URL}
-spring.datasource.username=${DB_USER}
-spring.datasource.password=${DB_PASSWORD}
+  # 접속 정보는 파일에 적지 말고 환경변수로: DB_URL, DB_USER, DB_PASSWORD
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}

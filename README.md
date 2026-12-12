@@ -12,7 +12,7 @@
 | 1 | [lesson01-hello](lesson01-hello) | Spring Boot 시작하기 | `@SpringBootApplication`, `@RestController`, `@GetMapping` |
 | 2 | [lesson02-di](lesson02-di) | IoC 컨테이너와 DI | `@Component`, `@Service`, 생성자 주입 |
 | 3 | [lesson03-mapping](lesson03-mapping) | 요청 매핑과 응답 | `@RequestParam`, `@PathVariable`, `@RequestBody`, `ResponseEntity` |
-| 4 | [lesson04-config](lesson04-config) | 설정과 프로파일 | `application.properties`, `@Value`, `@ConfigurationProperties`, profile |
+| 4 | [lesson04-config](lesson04-config) | 설정과 프로파일 | `application.yml`, `@Value`, `@ConfigurationProperties`, profile |
 | 5 | [lesson05-validation](lesson05-validation) | 검증과 예외 처리 | `@Valid`, Bean Validation, `@RestControllerAdvice` |
 | 6 | [lesson06-rest-crud](lesson06-rest-crud) | REST API CRUD | HTTP 메서드/상태코드, 메모리 저장소 |
 | 7 | [lesson07-jpa-basic](lesson07-jpa-basic) | JPA 기초 | `@Entity`, `JpaRepository`, 변경 감지 |

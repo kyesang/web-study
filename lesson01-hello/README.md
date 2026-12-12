@@ -25,7 +25,7 @@ lesson01-hello/
    │  ├─ java/com/study/lesson01
    │  │   ├─ Lesson01Application.java   # 시작점 (main)
    │  │   └─ HelloController.java
-   │  └─ resources/application.properties   # 설정 파일
+   │  └─ resources/application.yml   # 설정 파일
    └─ test/java/...                    # 테스트
 ```
 
@@ -78,7 +78,12 @@ curl http://localhost:8080/hello
 curl http://localhost:8080/hello/Kim
 ```
 
-서버 포트를 바꾸려면 `src/main/resources/application.properties` 에 `server.port=9090` 을 적습니다.
+서버 포트를 바꾸려면 `src/main/resources/application.yml` 에 다음을 적습니다.
+
+```yaml
+server:
+  port: 9090
+```
 
 ## 6. 테스트 맛보기
 

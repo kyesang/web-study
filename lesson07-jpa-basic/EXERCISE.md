@@ -20,11 +20,11 @@
 ## 문제 3. 실험
 1. `title` 에 `@Column(nullable = false)` 를 붙이고 `new Book(null, "a", 1)` 을 `save` 하는 테스트를 하나 직접 추가해 보세요. 어떤 예외가 나나요?
 2. `Book` 의 기본 생성자를 지우면 어떤 오류가 나는지 확인해 보세요. (확인 후 `git restore`)
-3. `application.properties` 의 `ddl-auto` 를 `none` 으로 바꾸면 테스트가 어떻게 되나요? 왜일까요?
+3. `application.yml` 의 `ddl-auto` 를 `none` 으로 바꾸면 테스트가 어떻게 되나요? 왜일까요?
 
 ## 도전 문제 (테스트 없음)
 - `Book` 에 `LocalDate publishedDate` 필드를 추가해 보세요.
-- H2 콘솔을 켜서 데이터를 직접 보세요: 의존성 `implementation 'org.springframework.boot:spring-boot-h2console'` + `spring.h2.console.enabled=true` → `http://localhost:8080/h2-console` (JDBC URL 은 시작 로그의 `jdbc:h2:mem:...`)
+- H2 콘솔을 켜서 데이터를 직접 보세요: 의존성 `implementation 'org.springframework.boot:spring-boot-h2console'` + `application.yml` 에 `spring.h2.console.enabled: true` (계층으로 작성) → `http://localhost:8080/h2-console` (JDBC URL 은 시작 로그의 `jdbc:h2:mem:...`)
 
 ---
 
@@ -40,7 +40,7 @@ git add lesson07-jpa-basic
 git commit -m "feat(lesson07): Book 엔티티 매핑"
 
 # 일부러 잘못된 커밋 하나 만들기
-echo "spring.jpa.hibernate.ddl-auto=none" >> lesson07-jpa-basic/src/main/resources/application.properties
+sed -i '' 's/ddl-auto: create-drop/ddl-auto: none/' lesson07-jpa-basic/src/main/resources/application.yml
 git commit -am "chore(lesson07): ddl-auto 를 none 으로 변경"
 git push -u origin lesson07-jpa-basic
 

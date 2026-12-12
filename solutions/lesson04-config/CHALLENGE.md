@@ -3,14 +3,18 @@
 > 코드: [challenge/src/main](challenge/src/main), 테스트: [ChallengeTest](challenge/src/test/java/com/study/lesson04/ChallengeTest.java) (통과 확인)
 
 ## 1. `List<String> tags`
-```properties
-study.tags=java,spring,git
+```yaml
+study:
+  tags:
+    - java
+    - spring
+    - git
 ```
 ```java
 @ConfigurationProperties(prefix = "study")
 public record StudyProperties(String name, int maxItems, List<String> tags) {}
 ```
-콤마 구분 문자열이 `List<String>` 으로 변환됩니다. yml 이라면 `tags: [java, spring, git]` 또는 `- java` 목록 문법도 가능합니다.
+yml 목록이 `List<String>` 으로 바인딩됩니다. `tags: [java, spring, git]` 나 `tags: java,spring,git` 으로 써도 됩니다.
 
 ## 2. `@Profile("dev")` + `CommandLineRunner`
 ```java
@@ -29,4 +33,4 @@ public class DevStartupRunner implements CommandLineRunner {
 ```bash
 SERVER_PORT=9999 ./gradlew :lesson04-config:bootRun
 ```
-`SERVER_PORT` → `server.port`. 환경변수 이름은 **대문자 + 언더스코어**로 바꾼 형태이고, `application.properties` 의 값보다 우선순위가 높습니다. (README 의 우선순위 표 참고)
+`SERVER_PORT` → `server.port`. 환경변수 이름은 **대문자 + 언더스코어**로 바꾼 형태이고, `application.yml` 의 값보다 우선순위가 높습니다. (README 의 우선순위 표 참고)

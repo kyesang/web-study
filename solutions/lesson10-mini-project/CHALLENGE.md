@@ -55,8 +55,8 @@ class TodoServiceTest {
 ```
 스프링 컨텍스트도 DB 도 띄우지 않아 **수 밀리초**에 끝나고, 실패하면 원인이 서비스 로직 한 곳으로 좁혀집니다. 인수 테스트(HTTP 전체)와 역할이 다릅니다: 인수 테스트는 "계약이 지켜지나", 단위 테스트는 "이 로직의 분기가 맞나".
 
-## ☑ 운영 프로파일 `application-prod.properties`
-[challenge/src/main/resources/application-prod.properties](challenge/src/main/resources/application-prod.properties)
+## ☑ 운영 프로파일 `application-prod.yml`
+[challenge/src/main/resources/application-prod.yml](challenge/src/main/resources/application-prod.yml)
 - `ddl-auto=validate` : 스키마를 만들거나 바꾸지 않고, **엔티티와 일치하는지만 검사**합니다. 운영 DB 를 코드가 멋대로 바꾸지 못하게 하는 안전장치입니다.
 - `show-sql=false` : 운영 로그에 SQL 을 쏟아내지 않습니다.
 - 접속 정보는 `${DB_URL}` 처럼 **환경변수로 주입**합니다. (4강: 비밀 값을 저장소에 올리지 않는다)

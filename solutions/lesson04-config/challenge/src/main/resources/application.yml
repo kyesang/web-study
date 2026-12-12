@@ -1,0 +1,7 @@
+study:
+  name: web-study
+  max-items: 5
+  tags:
+    - java
+    - spring
+    - git

@@ -1,6 +1,6 @@
 # 7강 실험·도전 답
 
-> 코드: [challenge/](challenge) (`Book` + `build.gradle` + `application.properties`), 테스트: [ChallengeTest](challenge/src/test/java/com/study/lesson07/ChallengeTest.java) (통과 확인)
+> 코드: [challenge/](challenge) (`Book` + `build.gradle` + `application.yml`), 테스트: [ChallengeTest](challenge/src/test/java/com/study/lesson07/ChallengeTest.java) (통과 확인)
 
 ## 문제 2. SQL 읽기
 `show-sql` 을 켠 상태에서 대략 이런 SQL 이 보입니다. (H2)
@@ -28,12 +28,16 @@ private LocalDate publishedDate;   // 컬럼 published_date date
 ## 도전 2. H2 콘솔
 1. `build.gradle`: `implementation 'org.springframework.boot:spring-boot-h2console'`
    - Spring Boot 4 에서는 H2 콘솔이 **별도 모듈**로 분리되었습니다. (Boot 3 이전에는 기본 포함이라 의존성이 필요 없었음 — 옛날 블로그 글과 다른 점)
-2. `application.properties`
-   ```properties
-   spring.h2.console.enabled=true
-   spring.datasource.url=jdbc:h2:mem:studydb
-   spring.datasource.username=sa
-   spring.datasource.password=
+2. `application.yml` (기존 `spring:` 아래에 합쳐 씁니다)
+   ```yaml
+   spring:
+     h2:
+       console:
+         enabled: true
+     datasource:
+       url: jdbc:h2:mem:studydb
+       username: sa
+       password: ""
    ```
 3. `./gradlew :lesson07-jpa-basic:bootRun` → `http://localhost:8080/h2-console`
    - JDBC URL `jdbc:h2:mem:studydb`, 사용자 `sa`, 비밀번호 비움 → Connect

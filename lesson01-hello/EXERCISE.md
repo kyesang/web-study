@@ -14,7 +14,7 @@
 
 ## 문제 2. 직접 띄워 보기
 1. `./gradlew :lesson01-hello:bootRun` 으로 서버를 실행하고 브라우저에서 `http://localhost:8080/hello` 를 열어 보세요.
-2. `application.properties` 에 `server.port=9090` 을 추가하고 다시 실행해 보세요. 이제 9090 에서만 응답하나요?
+2. `application.yml` 에 `server.port` 를 `9090` 으로 추가하고 다시 실행해 보세요. 이제 9090 에서만 응답하나요?
 3. 콘솔 로그에서 "Tomcat started on port" 와 "Started Lesson01Application" 줄을 찾아보세요.
 
 ## 문제 3. 도전 (테스트 없음)
