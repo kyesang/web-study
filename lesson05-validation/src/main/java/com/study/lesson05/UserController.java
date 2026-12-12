@@ -8,12 +8,14 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+
 @RestController
 public class UserController {
 
 	// TODO 1. 요청 본문 검증이 동작하도록 파라미터에 @Valid 를 붙이세요.
 	@PostMapping("/users")
-	public ResponseEntity<SignupRequest> signup(@RequestBody SignupRequest request) {
+	public ResponseEntity<SignupRequest> signup(@Valid @RequestBody SignupRequest request) {
 		return ResponseEntity.status(HttpStatus.CREATED).body(request);
 	}
 
