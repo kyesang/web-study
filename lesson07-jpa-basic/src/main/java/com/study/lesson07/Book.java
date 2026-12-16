@@ -1,5 +1,11 @@
 package com.study.lesson07;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
 /**
  * 책 엔티티.
  *
@@ -9,14 +15,18 @@ package com.study.lesson07;
  *
  * 참고: JPA 는 기본 생성자(protected 가능)가 반드시 필요합니다. 이미 만들어 두었습니다.
  */
+@Entity
 public class Book {
 
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 
+	@Column(nullable = false)
 	private String title;
 
 	private String author;
-
+	
 	private int price;
 
 	protected Book() {
