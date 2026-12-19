@@ -99,4 +99,9 @@ class MemberRepositoryTest {
 		assertThat(members).allMatch(m -> util.isLoaded(m, "team"));
 		assertThat(members).allMatch(m -> util.isLoaded(m.getTeam()));
 	}
+
+	@Test
+	void n_plus_1_관찰(){
+		memberRepository.findAllWithTeam().forEach(m -> m.getTeam().getName());
+	}
 }
