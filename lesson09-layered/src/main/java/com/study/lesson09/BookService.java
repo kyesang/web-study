@@ -2,6 +2,7 @@ package com.study.lesson09;
 
 import java.util.List;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 비즈니스 로직 계층. 컨트롤러는 HTTP 만, 서비스는 업무 규칙만, 리포지토리는 DB 접근만 담당합니다.
@@ -27,26 +28,40 @@ public class BookService {
 	}
 
 	public BookResponse create(BookRequest request) {
-		throw new UnsupportedOperationException("TODO 1");
+		if (request.price() < 0) {
+			throw new IllegalArgumentException("price must be >= 0");
+		}
+		Book saved = bookRepository.save(new Book(request.title(), request.author(), request. price()));
+		return BookResponse.from(saved);
 	}
 
+	@Transactional(readOnly = true)
 	public List<BookResponse> findAll() {
-		throw new UnsupportedOperationException("TODO 2");
+		return bookRepository.findAll().stream().map(BookResponse::from).toList();
 	}
 
+	@Transactional(readOnly = true)
 	public BookResponse findById(Long id) {
-		throw new UnsupportedOperationException("TODO 3");
+		return BookResponse.from(getBook(id));
 	}
 
+	@Transactional
 	public BookResponse update(Long id, BookRequest request) {
-		throw new UnsupportedOperationException("TODO 4");
+		Book book = getBook(id);
+		book.update(request.title(), request.author(), request.price());
+		return BookResponse.from(book);
 	}
 
 	public void delete(Long id) {
-		throw new UnsupportedOperationException("TODO 5");
+		bookRepository.delete(getBook(id));
 	}
 
+	@Transactional
 	public List<BookResponse> createAll(List<BookRequest> requests) {
-		throw new UnsupportedOperationException("TODO 6");
+		return requests.stream().map(this::create).toList();
+	}
+
+	private Book getBook(Long id){
+		return bookRepository.findById(id).orElseThrow(() -> new BookNotFoundException(id));
 	}
 }
